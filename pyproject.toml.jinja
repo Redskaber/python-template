@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{ project_name }}"
+version = "0.1.0"
+description = "A new Python project"
+authors = [
+  {name = "{{ author_name }}", email = "{{ author_email }}"}
+]
+requires-python = ">={{ python_version.split('.')[0] }}.{{ python_version.split('.')[1] }}"
+dependencies = [
+{%- if include_fastapi %}
+  "fastapi",
+  "uvicorn[standard]",
+{%- endif %}
+]
+
+[tool.uv]
+dev-dependencies = [
+  "pytest",
+  "ruff",
+]
+

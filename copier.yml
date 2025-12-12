@@ -1,0 +1,32 @@
+# copier.yml
+project_name:
+  type: str
+  help: project name (used in setup.py, README, etc.)
+  default: "my_project"
+
+python_version:
+  type: str
+  help: python version to use
+  default: "3.12.12"
+
+author_name:
+  type: str
+  default: "Your Name"
+
+author_email:
+  type: str
+  default: "your@example.com"
+
+include_fastapi:
+  type: bool
+  default: false
+
+_exclude:
+  - "*.jinja"
+  - "copier.yml"
+  - ".git"
+
+_tasks:
+  - 'git init -q'
+  - 'git add .'
+  - 'git commit -qm "chore: initial from my template"'
