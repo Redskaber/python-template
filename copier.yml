@@ -30,25 +30,6 @@ include_fastapi:
   type: bool
   default: false
 
-
-# privated
-_project_name:
-  when: false
-  default: "{{ project_name.replace('-', '_').replace('.', '_') }}"
-
-_python_source:
-  when: false
-  default: "{{ python_source.replace('-', '_').replace('.', '_') }}"
-
-_python_version:
-  when: false
-  default: "{{ python_version.split('.')[0] }}.{{ python_version.split('.')[1] }}"
-
-_ruff_version:
-  when: false
-  default: "py{{ python_version.split('.')[0] }}{{ python_version.split('.')[1] }}"
-
-
 _exclude:
   - "*.jinja"
   - "copier.yml"
