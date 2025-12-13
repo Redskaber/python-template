@@ -1,12 +1,12 @@
 # copier.yml
 project_name:
   type: str
-  help: project name (used in setup.py, README, etc.)
-  default: "my_project"
+  help: project python source stored sub dir name (used in setup.py, README, etc.)
+  default: "src"
 
 python_version:
   type: str
-  help: python version to use
+  help: project python used version
   default: "3.12.12"
 
 author_name:
