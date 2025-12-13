@@ -1,6 +1,11 @@
 # copier.yml
 project_name:
   type: str
+  help: project name for python
+  default: "my_project"
+
+python_source:
+  type: str
   help: project python source stored sub dir name (used in setup.py, README, etc.)
   default: "src"
 
