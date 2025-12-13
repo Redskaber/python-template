@@ -36,8 +36,7 @@ path = "{{python_source}}/{{project_name}}/__init__.py"
 [tool.ruff]
 target-version = "{{python_version}}"
 
-
-[tool.uv.dev-dependencies]
+[project.optional-dependencies]
 dev = [
   "pytest",
   "ruff",
