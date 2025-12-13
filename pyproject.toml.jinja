@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "{{ project_name }}"
+name = "{{ _project_name }}"
 version = "0.1.0"
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "{{ license }}" }
 authors = [
   {name = "{{ author_name }}", email = "{{ author_email }}"}
 ]
-requires-python = ">={{ python_version.split('.')[0] }}.{{ python_version.split('.')[1] }}"
+requires-python = ">={{ _python_version }}"
 description = "A new python project"
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -25,22 +25,22 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://www.github.com/{{author_name}}/{{project_name}}"
+Homepage = "https://www.github.com/{{ author_name }}/{{ _project_name }}"
 
-[tool.hatch.build-targets.wheel]
-packages = ["{{python_source}}/{{project_name}}"]
+[tool.hatch.build.targets.wheel]
+packages = ["{{ _python_source }}/{{ _project_name }}"]
 
 [tool.hatch.version]
-path = "{{python_source}}/{{project_name}}/__init__.py"
+path = "{{ _python_source }}/{{ _project_name }}/__init__.py"
 
 [tool.ruff]
-target-version = "{{python_version}}"
+target-version = "{{ _ruff_version }}"
 
 [project.optional-dependencies]
 dev = [
-  "pytest",
-  "ruff",
-  "mypy",
+  # "pytest",
+  # "ruff",
+  # "mypy",
 ]
 
 

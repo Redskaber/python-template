@@ -22,15 +22,39 @@ author_email:
   type: str
   default: "your@example.com"
 
+license:
+  type: str
+  default: "MIT"
+
 include_fastapi:
   type: bool
   default: false
+
+
+# privated
+_project_name:
+  when: false
+  default: "{{ project_name.replace('-', '_').replace('.', '_') }}"
+
+_python_source:
+  when: false
+  default: "{{ python_source.replace('-', '_').replace('.', '_') }}"
+
+_python_version:
+  when: false
+  default: "{{ python_version.split('.')[0] }}.{{ python_version.split('.')[1] }}"
+
+_ruff_version:
+  when: false
+  default: "py{{ python_version.split('.')[0] }}{{ python_version.split('.')[1] }}"
+
 
 _exclude:
   - "*.jinja"
   - "copier.yml"
   - ".git"
 
+# tasks
 # _tasks:
 #   - 'git init -q'
 #   - 'git add .'
