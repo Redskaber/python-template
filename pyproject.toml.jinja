@@ -5,11 +5,18 @@ build-backend = "hatchling.build"
 [project]
 name = "{{ project_name }}"
 version = "0.1.0"
-description = "A new Python project"
+readme = "README.md"
+license = { text = "MIT" }
 authors = [
   {name = "{{ author_name }}", email = "{{ author_email }}"}
 ]
 requires-python = ">={{ python_version.split('.')[0] }}.{{ python_version.split('.')[1] }}"
+description = "A new python project"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+
 dependencies = [
 {%- if include_fastapi %}
   "fastapi",
@@ -17,10 +24,24 @@ dependencies = [
 {%- endif %}
 ]
 
-[tool.uv]
-dev-dependencies = [
+[project.urls]
+Homepage = "https://www.github.com/{{author_name}}/{{project_name}}"
+
+[tool.hatch.build-targets.wheel]
+packages = ["{{python_source}}/{{project_name}}"]
+
+[tool.hatch.version]
+path = "{{python_source}}/{{project_name}}/__init__.py"
+
+[tool.ruff]
+target-version = "{{python_version}}"
+
+
+[tool.uv.dev-dependencies]
+dev = [
   "pytest",
   "ruff",
-  "pylance",
+  "mypy",
 ]
+
 
